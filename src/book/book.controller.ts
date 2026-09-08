@@ -18,8 +18,8 @@ import { BookService } from './book.service.js';
 import { CreateBookDto } from './dto/create-book.dto.js';
 import { UpdateBookDto } from './dto/update-book.dto.js';
 import { CustomPipe } from '../custom/custom.pipe.js';
-import { Exceptionclass } from '../exception/exception.js';
-import { GFilter } from '../g/g.filter.js';
+import { Exceptionclass } from '../customexception/exception.js';
+import { ExcepptionFilter } from '../g/excetionfilter.js';
 import { BookGuard } from './book.guard.js';
 import { BookInterceptor } from './book.interceptor.js';
 import { AuthGuard } from '@nestjs/passport';
@@ -37,9 +37,9 @@ export class BookController {
 
   @Get()
   @UseGuards(AuthGuard('local'))
-  @UseFilters(new GFilter())
+  @UseFilters(new ExcepptionFilter())
   findAll() {
-    // throw new BadRequestException('cd');
+    // throw new BadRequestException('cd'); //change the message inside built in exception 
     // throw new Exceptionclass();
     return this.bookService.findAll();
   }
