@@ -10,11 +10,13 @@ export class AppController {
   @Get() getHello(): string {
     return 'Hello World!';
   }
-  @UseGuards(AuthGuard('local')) @Post('login') login(@Request() req: any) {
+  @UseGuards(AuthGuard('local'))
+  @Post('login') 
+  login(@Request() req: any) {
     return this.authService.generateToken(req.user);
   }
   @Get('/androideveloper')
-  @UseGuards(AuthGuard('jwt'), new RoleGuard('androideveloper'))
+  @UseGuards(AuthGuard('jwt'), new RoleGuard('androiddeveloper'))
   androiddeveloperdata(): string {
     return 'this is private data for android developer';
   }
@@ -23,6 +25,6 @@ export class AppController {
   webdeveloperdata(): string {
     return 'this is private data for web developer';
   }
- 
+  
 }
 

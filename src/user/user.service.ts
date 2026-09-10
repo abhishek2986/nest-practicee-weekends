@@ -6,14 +6,17 @@ export class UserService {
     {
       username: 'abhishek',
       password: '1234',
+      role:"androiddeveloper"
     },
     {
       username: 'rahul',
       password: '1234',
+      role:"webdeveloper"
     },
     {
       username: 'rohit',
       password: '1234',
+      role:"webdeveloper"
     },
   ];
   finduser(username: string, password: string) {

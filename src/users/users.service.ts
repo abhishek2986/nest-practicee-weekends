@@ -5,7 +5,6 @@ import bcrypt from 'bcrypt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity.js';
 import { Repository } from 'typeorm';
-import { JwtPayload } from '../auth/jwt-payload.interface.js';
 const saltOrRounds = 10;
 @Injectable()
 export class UsersService {
@@ -31,7 +30,5 @@ export class UsersService {
     return `This action removes a #${id} user`;
   }
 
-  validateUser(payload: JwtPayload){
-
-  }
+  
 }
