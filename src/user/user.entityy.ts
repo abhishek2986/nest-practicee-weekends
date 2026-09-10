@@ -10,4 +10,7 @@ export class Userentity {
 
   @Column()
   password: string;
+
+  @Column()
+  role: string
 }
